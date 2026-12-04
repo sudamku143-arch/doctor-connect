@@ -70,6 +70,7 @@ export default function DoctorProfileScreen() {
             {doctor.verification_status === "VERIFIED" ? <VerifiedBadge /> : null}
           </View>
           <Text style={styles.qualification}>{doctor.qualification}</Text>
+          <Text style={styles.registration}>Reg. No. {doctor.registration_number}</Text>
           <Text style={styles.specialty}>{specialties.map((s) => s.name).join(", ")}</Text>
           <View style={styles.ratingRow}>
             <Ionicons name="star" size={theme.iconSizes.sm} color={theme.colors.warning[500]} />
@@ -224,6 +225,10 @@ const styles = StyleSheet.create({
   qualification: {
     fontSize: theme.fontSize.sm,
     color: theme.colors.text.secondary,
+  },
+  registration: {
+    fontSize: theme.fontSize.xs,
+    color: theme.colors.text.tertiary,
   },
   specialty: {
     fontSize: theme.fontSize.sm,

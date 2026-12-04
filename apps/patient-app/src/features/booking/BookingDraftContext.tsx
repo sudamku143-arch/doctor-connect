@@ -14,6 +14,10 @@ export interface BookingDraft {
   patientDetails: PatientDetailsInput | null;
   familyMemberId: string | null;
   familyMemberName: string | null;
+  /** Set when the patient came from the AI assistant's result screen. */
+  aiSessionId: string | null;
+  /** Patient's explicit choice to show the AI chat summary to this clinic (off by default). */
+  shareAiSummary: boolean;
 }
 
 interface BookingDraftContextValue {
@@ -33,6 +37,8 @@ interface BookingDraftContextValue {
     familyMemberId: string | null;
     familyMemberName: string | null;
   }) => void;
+  setAiSessionId: (aiSessionId: string | null) => void;
+  setShareAiSummary: (share: boolean) => void;
 }
 
 const BookingDraftContext = createContext<BookingDraftContextValue | null>(null);
@@ -47,6 +53,8 @@ export function BookingDraftProvider({ children }: { children: ReactNode }) {
       setConsultationType: (consultationType) => setDraft((prev) => ({ ...prev, consultationType })),
       setSlot: (slot) => setDraft((prev) => ({ ...prev, slot })),
       setPatientDetails: (input) => setDraft((prev) => ({ ...prev, ...input })),
+      setAiSessionId: (aiSessionId) => setDraft((prev) => ({ ...prev, aiSessionId })),
+      setShareAiSummary: (shareAiSummary) => setDraft((prev) => ({ ...prev, shareAiSummary })),
     }),
     [draft],
   );

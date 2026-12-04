@@ -36,8 +36,12 @@ const PHYSICAL_OPTION: ConsultationOption = {
 
 export default function ConsultationTypeScreen() {
   const insets = useSafeAreaInsets();
-  const { doctorClinicId } = useLocalSearchParams<{ doctorClinicId: string }>();
-  const { draft, setDoctorContext, setConsultationType } = useBookingDraft();
+  const { doctorClinicId, aiSessionId } = useLocalSearchParams<{ doctorClinicId: string; aiSessionId?: string }>();
+  const { draft, setDoctorContext, setConsultationType, setAiSessionId } = useBookingDraft();
+
+  useEffect(() => {
+    if (aiSessionId && draft.aiSessionId !== aiSessionId) setAiSessionId(aiSessionId);
+  }, [aiSessionId, draft.aiSessionId, setAiSessionId]);
 
   const [loading, setLoading] = useState(!draft.doctor);
   const [error, setError] = useState<string | null>(null);

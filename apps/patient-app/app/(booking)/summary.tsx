@@ -7,6 +7,7 @@ import { theme } from "@doctor-connect/theme";
 import { ErrorState, PrimaryButton } from "@doctor-connect/ui-native";
 import { useBookingDraft } from "@/features/booking/BookingDraftContext";
 import { bookAppointment } from "@/lib/api/appointments";
+import { attachAiSessionToAppointment } from "@/lib/api/ai";
 import { formatDateLabel, formatTimeLabel } from "@/lib/format";
 
 const CONVENIENCE_FEE = 10;
@@ -19,7 +20,7 @@ function formatAbsoluteDate(dateString: string): string {
 
 export default function SummaryScreen() {
   const insets = useSafeAreaInsets();
-  const { draft } = useBookingDraft();
+  const { draft, setShareAiSummary } = useBookingDraft();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,6 +44,10 @@ export default function SummaryScreen() {
         familyMemberId: familyMemberId ?? null,
         consultationType: consultationType ?? "PHYSICAL",
       });
+      if (draft.aiSessionId) {
+        // Best-effort: the booking itself already succeeded.
+        await attachAiSessionToAppointment(appointment.id, draft.aiSessionId, draft.shareAiSummary ?? false).catch(() => undefined);
+      }
       router.replace({ pathname: "/(booking)/confirmed", params: { appointmentId: appointment.id } });
     } catch {
       setError("This slot may no longer be available. Please go back and pick another time.");
@@ -203,6 +208,27 @@ export default function SummaryScreen() {
         </View>
         <Ionicons name="cash-outline" size={22} color={theme.colors.success[500]} />
       </View>
+
+      {draft.aiSessionId ? (
+        <Pressable
+          style={styles.shareRow}
+          onPress={() => setShareAiSummary(!draft.shareAiSummary)}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: !!draft.shareAiSummary }}
+        >
+          <Ionicons
+            name={draft.shareAiSummary ? "checkbox" : "square-outline"}
+            size={22}
+            color={draft.shareAiSummary ? theme.colors.primary[500] : theme.colors.text.tertiary}
+          />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.shareTitle}>Share my AI chat summary with this doctor</Text>
+            <Text style={styles.shareBody}>
+              Apni AI chat ka summary is doctor/clinic ko dikhayein. You can say no - the booking works either way.
+            </Text>
+          </View>
+        </Pressable>
+      ) : null}
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -650,5 +676,25 @@ const styles = StyleSheet.create({
     fontSize: theme.fontSize.sm,
     color: theme.colors.error[700],
     textAlign: "center",
+  },
+  shareRow: {
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+    alignItems: "flex-start",
+    padding: theme.spacing.md,
+    borderRadius: theme.radii.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.primary[100],
+    backgroundColor: theme.colors.primary[50],
+  },
+  shareTitle: {
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semibold as any,
+    color: theme.colors.text.primary,
+  },
+  shareBody: {
+    fontSize: theme.fontSize.xs,
+    color: theme.colors.text.secondary,
+    marginTop: 2,
   },
 });

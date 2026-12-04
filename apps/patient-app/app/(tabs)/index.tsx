@@ -136,6 +136,30 @@ export default function HomeScreen() {
           <Text style={styles.searchPlaceholder}>Search doctor, specialty or clinic</Text>
         </Pressable>
 
+        <Pressable
+          style={({ pressed }) => [styles.aiCard, pressed && { opacity: 0.92 }]}
+          onPress={() => router.push("/ai")}
+          accessibilityRole="button"
+          accessibilityLabel="AI health assistant: tell us your problem"
+        >
+          <LinearGradient
+            colors={[theme.colors.primary[500], theme.colors.primary[700]]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.aiCardGradient}
+          >
+            <View style={styles.aiCardIcon}>
+              <Ionicons name="sparkles" size={22} color={theme.colors.primary[600]} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.aiCardTitle}>Apni takleef batayein</Text>
+              <Text style={styles.aiCardTitleOdia}>ଆପଣଙ୍କ ସମସ୍ୟା କୁହନ୍ତୁ</Text>
+              <Text style={styles.aiCardSubtitle}>AI assistant · find the right doctor</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={22} color="#FFFFFF" />
+          </LinearGradient>
+        </Pressable>
+
         <Section title="Popular Specialties" onViewAll={() => router.push("/specialties")}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.specialtyRow}>
             {specialties.map((specialty) => (
@@ -411,6 +435,40 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: theme.fontSize.base,
     color: theme.colors.text.tertiary,
+  },
+  aiCard: {
+    borderRadius: theme.radii.lg,
+    overflow: "hidden",
+    ...theme.cardShadow,
+  },
+  aiCardGradient: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.spacing.sm,
+    padding: theme.spacing.md,
+  },
+  aiCardIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: theme.radii.pill,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  aiCardTitle: {
+    fontSize: theme.fontSize.md,
+    fontWeight: theme.fontWeight.bold as any,
+    color: "#FFFFFF",
+  },
+  aiCardTitleOdia: {
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semibold as any,
+    color: theme.colors.primary[100],
+  },
+  aiCardSubtitle: {
+    fontSize: theme.fontSize.xs,
+    color: theme.colors.primary[100],
+    marginTop: 2,
   },
   section: {
     gap: theme.spacing.sm,
