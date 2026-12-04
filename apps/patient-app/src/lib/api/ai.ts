@@ -87,9 +87,9 @@ async function request<T>(method: "GET" | "POST", path: string, body?: unknown):
   return json as T;
 }
 
-export async function getAiLanguages(): Promise<AiLanguage[]> {
-  const result = await request<{ languages: AiLanguage[] }>("GET", "/ai/languages");
-  return result.languages;
+export async function getAiLanguages(): Promise<{ languages: AiLanguage[]; demoMode: boolean }> {
+  const result = await request<{ languages: AiLanguage[]; demo_mode?: boolean }>("GET", "/ai/languages");
+  return { languages: result.languages, demoMode: result.demo_mode === true };
 }
 
 export function startAiSession(language: string, familyMemberId: string | null) {

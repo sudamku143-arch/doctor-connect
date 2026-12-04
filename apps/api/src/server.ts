@@ -3,11 +3,19 @@ import rateLimit from "@fastify/rate-limit";
 import Fastify from "fastify";
 import { getEnv } from "./env.js";
 import { AnthropicLlmProvider } from "./providers/anthropic.js";
+import { DemoLlmProvider } from "./providers/demo.js";
 import type { LlmProvider } from "./providers/types.js";
 import { aiRoutes } from "./routes/ai.js";
 
+/** True when there is no usable LLM key (or demo mode is forced): the app then runs on the scripted demo provider. */
+export function isDemoMode(): boolean {
+  const env = getEnv();
+  return env.AI_DEMO_MODE === "true" || !env.ANTHROPIC_API_KEY.startsWith("sk-");
+}
+
 export function createLlmProvider(): LlmProvider {
   const env = getEnv();
+  if (isDemoMode()) return new DemoLlmProvider();
   return new AnthropicLlmProvider(env.ANTHROPIC_API_KEY, env.AI_MODEL);
 }
 
@@ -37,7 +45,9 @@ export async function buildServer(deps: { llm?: LlmProvider } = {}) {
 
   app.get("/health", async () => ({ ok: true }));
 
-  await app.register(async (scope) => aiRoutes(scope, { llm: deps.llm ?? createLlmProvider() }));
+  const llm = deps.llm ?? createLlmProvider();
+  if (llm.name === "demo") app.log.warn("AI DEMO MODE: no ANTHROPIC_API_KEY set - using scripted questions, not a real AI.");
+  await app.register(async (scope) => aiRoutes(scope, { llm }));
 
   return app;
 }

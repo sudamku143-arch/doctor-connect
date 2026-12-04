@@ -3,7 +3,9 @@ import { z } from "zod";
 const EnvSchema = z.object({
   SUPABASE_URL: z.string().url(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  ANTHROPIC_API_KEY: z.string().min(1),
+  // Empty / placeholder key => demo mode (scripted questions, no real AI). See providers/demo.ts.
+  ANTHROPIC_API_KEY: z.string().default(""),
+  AI_DEMO_MODE: z.enum(["true", "false"]).default("false"),
   AI_MODEL: z.string().min(1).default("claude-haiku-5-5"),
   AI_PRICE_INPUT_PER_MTOK: z.coerce.number().nonnegative().default(0.1),
   AI_PRICE_OUTPUT_PER_MTOK: z.coerce.number().nonnegative().default(0.5),

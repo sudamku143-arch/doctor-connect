@@ -192,7 +192,11 @@ export async function aiRoutes(app: FastifyInstance, deps: AiRouteDeps) {
   const env = getEnv();
   const authed = { onRequest: requirePatient, config: { rateLimit: { max: 30, timeWindow: "1 minute" } } };
 
-  app.get("/ai/languages", async () => ({ languages: publicLanguageList(), disclaimer_required: true }));
+  app.get("/ai/languages", async () => ({
+    languages: publicLanguageList(),
+    disclaimer_required: true,
+    demo_mode: deps.llm.name === "demo",
+  }));
 
   app.post("/ai/session", authed, async (request: FastifyRequest, reply) => {
     const patient = request.patient!;

@@ -5,11 +5,14 @@ import { useAiAssistant } from "./AiAssistantContext";
 
 /** Fixed disclaimer shown on every AI screen (Telemedicine Practice Guidelines 2020). */
 export function AiDisclaimerBar() {
-  const { t } = useAiAssistant();
+  const { t, demoMode } = useAiAssistant();
   return (
     <View style={styles.bar} accessibilityRole="text">
       <Ionicons name="information-circle" size={16} color={theme.colors.warning[700]} />
-      <Text style={styles.text}>{t("disclaimer")}</Text>
+      <Text style={styles.text}>
+        {t("disclaimer")}
+        {demoMode ? "\nDEMO MODE: fixed test questions, not real AI." : ""}
+      </Text>
     </View>
   );
 }

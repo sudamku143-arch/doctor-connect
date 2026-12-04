@@ -14,6 +14,8 @@ interface AiAssistantContextValue {
   languages: AiLanguage[];
   languagesLoading: boolean;
   languagesError: boolean;
+  /** Backend has no real AI key: scripted questions only. Shown on every AI screen. */
+  demoMode: boolean;
   reloadLanguages: () => void;
   languageCode: string | null;
   setLanguageCode: (code: string) => void;
@@ -39,6 +41,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
   const [languages, setLanguages] = useState<AiLanguage[]>([]);
   const [languagesLoading, setLanguagesLoading] = useState(true);
   const [languagesError, setLanguagesError] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
   const [languageCode, setLanguageCodeState] = useState<string | null>(null);
   const [familyMemberId, setFamilyMemberId] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -51,9 +54,10 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     Promise.all([getAiLanguages(), AsyncStorage.getItem(LANGUAGE_KEY).catch(() => null)])
-      .then(([list, stored]) => {
+      .then(([{ languages: list, demoMode: demo }, stored]) => {
         if (cancelled) return;
         setLanguages(list);
+        setDemoMode(demo);
         if (stored && list.some((l) => l.code === stored)) setLanguageCodeState(stored);
       })
       .catch(() => !cancelled && setLanguagesError(true))
@@ -76,6 +80,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
       languages,
       languagesLoading,
       languagesError,
+      demoMode,
       reloadLanguages: () => {
         setLanguagesLoading(true);
         setLanguagesError(false);
@@ -108,7 +113,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
       emergencyFlags,
       setEmergencyFlags,
     };
-  }, [languages, languagesLoading, languagesError, languageCode, setLanguageCode, familyMemberId, sessionId, initialMessages, maxTurns, result, emergencyFlags]);
+  }, [languages, languagesLoading, languagesError, demoMode, languageCode, setLanguageCode, familyMemberId, sessionId, initialMessages, maxTurns, result, emergencyFlags]);
 
   return <AiAssistantContext.Provider value={value}>{children}</AiAssistantContext.Provider>;
 }
