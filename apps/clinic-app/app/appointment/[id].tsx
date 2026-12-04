@@ -20,6 +20,7 @@ import {
   requestRescheduleByClinic,
 } from "@/lib/api/appointments";
 import type { ClinicAppointment } from "@/lib/api/types";
+import { PreVisitSummaryCard } from "@/features/ai/PreVisitSummaryCard";
 import {
   formatDateLabel,
   formatTimeLabel,
@@ -119,6 +120,8 @@ export default function ClinicAppointmentDetailsScreen() {
         {appointment.patientProfile?.phone ? <Row label="Patient mobile" value={appointment.patientProfile.phone} /> : null}
         {appointment.reason_for_visit ? <Row label="Reason" value={appointment.reason_for_visit} /> : null}
       </View>
+
+      <PreVisitSummaryCard aiSessionId={appointment.ai_session_id} />
 
       {actionError ? <Text style={styles.error}>{actionError}</Text> : null}
 

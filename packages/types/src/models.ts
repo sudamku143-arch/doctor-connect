@@ -166,6 +166,8 @@ export interface Appointment {
   consultation_type: ConsultationType;
   reason_for_visit: string | null;
   cancellation_reason: string | null;
+  /** Set when the patient booked from an AI assistant session (Phase A). */
+  ai_session_id?: string | null;
   created_at: string;
   updated_at: string;
 }
