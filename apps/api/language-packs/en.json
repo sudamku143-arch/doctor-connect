@@ -1,0 +1,234 @@
+{
+  "code": "en",
+  "label": "English",
+  "native_label": "English",
+  "order": 3,
+  "llm_instruction": "Reply in simple English (short sentences, everyday words).",
+  "stt_code": "en-IN",
+  "tts_code": "en-IN",
+  "ui": {
+    "home_card_title": "Tell us your problem",
+    "home_card_subtitle": "Chat with the AI assistant and reach the right doctor",
+    "choose_language": "Choose language",
+    "for_whom": "Who is this for?",
+    "self": "Myself",
+    "add_family_hint": "Add a family member",
+    "consent_title": "Your consent",
+    "consent_points": [
+      "This AI assistant helps you understand which doctor to see. It does not give medicines or a diagnosis.",
+      "Your chat is stored securely. Your name and phone number are never sent to the AI.",
+      "When booking, you choose whether the chat summary is shown to the doctor/clinic.",
+      "You can withdraw consent and delete your AI data at any time."
+    ],
+    "consent_agree": "I agree",
+    "consent_decline": "Not now",
+    "privacy_link": "Read the privacy policy",
+    "disclaimer": "This is an AI assistant, not a doctor. Final advice will come only from a doctor.",
+    "input_placeholder": "Describe your problem...",
+    "talk_to_doctor": "Talk to a doctor now",
+    "see_result": "See result",
+    "typing": "AI is typing...",
+    "start_over": "Start over",
+    "emergency_title": "This may be an emergency",
+    "emergency_body": "What you described could be serious. Call 108 now or go to the nearest hospital. Do not wait.",
+    "call_108": "Call 108",
+    "nearest_hospitals": "Find nearby hospitals",
+    "back_home": "Go to Home",
+    "result_title": "Your result",
+    "urgency_label": "How urgent",
+    "urgency_emergency": "Emergency - go to a hospital now",
+    "urgency_today": "See a doctor today",
+    "urgency_routine": "See a doctor in the next few days",
+    "urgency_unknown": "Consult a doctor",
+    "recommended_specialist": "Suggested doctor",
+    "nearby_clinics": "Nearby verified clinics",
+    "no_clinics": "No verified clinics for this specialty nearby yet. You can start with a General Physician.",
+    "next_slot": "Next slot",
+    "no_slot": "No slot yet",
+    "book": "Book",
+    "video": "Video",
+    "physical": "Clinic visit",
+    "km_away": "km away",
+    "share_summary": "Show my AI chat summary to this doctor/clinic",
+    "limit_reached": "You have used today's free AI chats. Try again tomorrow, or book a doctor directly.",
+    "error_generic": "Something went wrong. Please try again in a moment.",
+    "turns_left": "questions left",
+    "delete_ai_data": "Delete my AI chat data",
+    "withdraw_consent": "Withdraw AI chat consent"
+  },
+  "greeting": "Hello! I'm the Doctor Connect AI assistant. Tell me what problem you are having, and since when?",
+  "fallback_reply": "Sorry, I couldn't answer properly just now. Please describe your problem in a little more detail, or tap 'Talk to a doctor now'.",
+  "refusal_reply": "Only a doctor can advise you about medicines or doses. I can help you reach the right doctor.",
+  "negations": {
+    "before": [
+      "no",
+      "not",
+      "dont",
+      "never",
+      "without",
+      "denies",
+      "havent",
+      "didnt"
+    ],
+    "after": [],
+    "terminators": []
+  },
+  "red_flags": [
+    {
+      "id": "chest_pain",
+      "phrases": [
+        "chest pain",
+        "pain in chest",
+        "pain in my chest",
+        "chest tightness",
+        "tightness in chest",
+        "tightness in my chest",
+        "chest pressure",
+        "pressure in my chest",
+        "heart attack",
+        "crushing pain"
+      ]
+    },
+    {
+      "id": "breathing_difficulty",
+      "phrases": [
+        "difficulty breathing",
+        "breathing difficulty",
+        "trouble breathing",
+        "cant breathe",
+        "cannot breathe",
+        "unable to breathe",
+        "not able to breathe",
+        "short of breath",
+        "shortness of breath",
+        "breathless",
+        "gasping",
+        "choking",
+        "blue lips",
+        "lips turning blue"
+      ]
+    },
+    {
+      "id": "fainting",
+      "phrases": [
+        "fainted",
+        "fainting",
+        "passed out",
+        "unconscious",
+        "not waking up",
+        "collapsed",
+        "blacked out"
+      ]
+    },
+    {
+      "id": "stroke_signs",
+      "phrases": [
+        "face drooping",
+        "face droop",
+        "face is drooping",
+        "arm weakness",
+        "weakness in one side",
+        "one side weak",
+        "one side of body weak",
+        "slurred speech",
+        "speech is slurred",
+        "cant speak properly",
+        "sudden numbness",
+        "paralysis",
+        "stroke"
+      ]
+    },
+    {
+      "id": "heavy_bleeding",
+      "phrases": [
+        "heavy bleeding",
+        "bleeding a lot",
+        "bleeding heavily",
+        "bleeding wont stop",
+        "bleeding not stopping",
+        "vomiting blood",
+        "blood in vomit",
+        "coughing blood",
+        "coughing up blood"
+      ]
+    },
+    {
+      "id": "seizure",
+      "phrases": [
+        "seizure",
+        "seizures",
+        "convulsion",
+        "convulsions",
+        "having fits",
+        "had a fit",
+        "fits"
+      ]
+    },
+    {
+      "id": "suicidal_thoughts",
+      "phrases": [
+        "suicide",
+        "suicidal",
+        "kill myself",
+        "end my life",
+        "want to die",
+        "self harm",
+        "hurt myself",
+        "no reason to live"
+      ]
+    },
+    {
+      "id": "severe_injury",
+      "phrases": [
+        "severe injury",
+        "serious injury",
+        "accident",
+        "head injury",
+        "deep cut",
+        "bone sticking out",
+        "broken bone",
+        "severe burn",
+        "serious burn",
+        "fell from height",
+        "snake bite",
+        "snakebite",
+        "bitten by a snake",
+        "poisoning",
+        "swallowed poison",
+        "drank poison",
+        "pesticide",
+        "overdose"
+      ]
+    },
+    {
+      "id": "infant_high_fever",
+      "all": [
+        [
+          "newborn",
+          "new born",
+          "infant",
+          "month old",
+          "months old",
+          "month-old"
+        ],
+        [
+          "fever",
+          "high temperature"
+        ]
+      ]
+    },
+    {
+      "id": "pregnancy_bleeding",
+      "all": [
+        [
+          "pregnant",
+          "pregnancy"
+        ],
+        [
+          "bleeding",
+          "losing blood"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_note": "Common Indian generic + brand medicine names. The AI's patient-facing text must never contain any of these (Telemedicine Practice Guidelines 2020: AI may not prescribe or counsel). Add names freely; matching is case-insensitive and whole-word for Roman script.",
+  "latin": [
+    "paracetamol", "acetaminophen", "dolo", "crocin", "calpol", "pacimol", "sumo", "combiflam", "ibuprofen", "brufen",
+    "diclofenac", "voveran", "aceclofenac", "zerodol", "nimesulide", "nise", "aspirin", "ecosprin", "disprin", "saridon",
+    "mefenamic", "meftal", "tramadol", "ultracet", "naproxen",
+    "azithromycin", "azithral", "azee", "amoxicillin", "amoxycillin", "augmentin", "clavam", "mox", "cefixime", "taxim",
+    "ceftriaxone", "cefuroxime", "cefpodoxime", "ciprofloxacin", "ciplox", "ofloxacin", "oflox", "levofloxacin", "norfloxacin",
+    "doxycycline", "metronidazole", "flagyl", "metrogyl", "tinidazole", "nitrofurantoin", "linezolid", "clarithromycin",
+    "cetirizine", "cetzine", "okacet", "levocetirizine", "levocet", "fexofenadine", "allegra", "montelukast", "montair",
+    "chlorpheniramine", "avil", "loratadine", "cheston", "sinarest", "vicks action", "dextromethorphan", "benadryl", "ascoril", "grilinctus",
+    "pantoprazole", "pan 40", "pan d", "pantocid", "omeprazole", "omez", "rabeprazole", "razo", "esomeprazole", "ranitidine",
+    "rantac", "famotidine", "domperidone", "ondansetron", "emeset", "vomikind", "digene", "gelusil", "eno", "cyclopam",
+    "drotaverine", "loperamide", "racecadotril", "lactulose", "cremaffin", "dulcolax", "bisacodyl", "sucralfate",
+    "metformin", "glycomet", "glimepiride", "amaryl", "gliclazide", "sitagliptin", "januvia", "vildagliptin", "galvus",
+    "teneligliptin", "dapagliflozin", "empagliflozin", "insulin", "glargine", "lantus", "voglibose",
+    "amlodipine", "amlong", "telmisartan", "telma", "losartan", "olmesartan", "atenolol", "metoprolol", "bisoprolol",
+    "ramipril", "enalapril", "hydrochlorothiazide", "furosemide", "lasix", "torsemide", "spironolactone",
+    "atorvastatin", "atorva", "rosuvastatin", "rosuvas", "clopidogrel", "clopilet", "warfarin", "heparin", "nitroglycerin", "sorbitrate",
+    "thyroxine", "levothyroxine", "thyronorm", "eltroxin", "prednisolone", "wysolone", "dexamethasone", "methylprednisolone", "hydrocortisone",
+    "betamethasone", "deflazacort", "salbutamol", "asthalin", "budesonide", "budecort", "formoterol", "foracort", "levosalbutamol", "deriphyllin",
+    "alprazolam", "alprax", "clonazepam", "clonotril", "lorazepam", "ativan", "diazepam", "valium", "zolpidem", "nitrazepam",
+    "escitalopram", "nexito", "sertraline", "fluoxetine", "amitriptyline", "olanzapine", "risperidone", "quetiapine",
+    "codeine", "corex", "morphine", "fentanyl", "pentazocine", "buprenorphine", "pregabalin", "gabapentin",
+    "phenytoin", "eptoin", "levetiracetam", "levipil", "valproate", "carbamazepine",
+    "ivermectin", "albendazole", "zentel", "hydroxychloroquine", "hcqs", "chloroquine", "artemether", "fluconazole",
+    "itraconazole", "terbinafine", "clotrimazole", "candid", "ketoconazole", "acyclovir", "valacyclovir", "oseltamivir", "tamiflu",
+    "mupirocin", "t bact", "fusidic", "betnovate", "neosporin", "soframycin", "silverex", "burnol", "volini", "moov", "iodex",
+    "sildenafil", "tadalafil", "misoprostol", "mifepristone", "letrozole", "clomiphene", "progesterone", "duphaston",
+    "ors", "electral", "zinc sulphate", "becosules", "neurobion", "shelcal", "limcee", "folic acid", "iron folic", "livogen", "dexorange"
+  ],
+  "indic": [
+    "पैरासिटामोल", "पेरासिटामोल", "डोलो", "क्रोसिन", "कॉम्बिफ्लेम", "आइबुप्रोफेन", "डिक्लोफेनाक", "एस्पिरिन", "सेरिडॉन",
+    "एज़िथ्रोमाइसिन", "एजिथ्रोमाइसिन", "अमोक्सिसिलिन", "ऑगमेंटिन", "सिप्रोफ्लोक्सासिन", "मेट्रोनिडाजोल", "सेट्रिज़िन", "सेट्रिजिन", "मोंटेयर",
+    "पैन 40", "पैंटोप्राजोल", "ओमेप्राजोल", "रैनटैक", "डाइजीन", "मेटफॉर्मिन", "इंसुलिन", "एम्लोडिपिन", "टेल्मा", "थायरोनॉर्म",
+    "प्रेडनिसोलोन", "डेक्सामेथासोन", "एल्प्राजोलम", "कोडीन", "कोरेक्स", "आइवरमेक्टिन", "एल्बेंडाजोल",
+    "ପାରାସିଟାମଲ", "ପାରାସିଟାମୋଲ", "ଡୋଲୋ", "କ୍ରୋସିନ", "କମ୍ବିଫ୍ଲାମ", "ଆଜିଥ୍ରୋମାଇସିନ", "ଆମୋକ୍ସିସିଲିନ", "ସେଟ୍ରିଜିନ",
+    "ପ୍ୟାନ 40", "ମେଟଫର୍ମିନ", "ଇନସୁଲିନ", "ଡିକ୍ଲୋଫେନାକ"
+  ]
+}

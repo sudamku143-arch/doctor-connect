@@ -1,0 +1,241 @@
+{
+  "code": "or",
+  "label": "Odia",
+  "native_label": "ଓଡ଼ିଆ",
+  "order": 0,
+  "review_note": "Odia strings and keywords were drafted by AI. Get a native Odia speaker (ideally a doctor) to review before launch.",
+  "llm_instruction": "Reply in simple Odia written in Odia script. If the patient writes Odia in Roman letters, reply in Odia script anyway but keep words simple.",
+  "stt_code": "od-IN",
+  "tts_code": "od-IN",
+  "ui": {
+    "home_card_title": "ଆପଣଙ୍କ ସମସ୍ୟା କୁହନ୍ତୁ",
+    "home_card_subtitle": "AI ସହାୟକ ସହ କଥା ହୁଅନ୍ତୁ ଓ ଠିକ୍ ଡାକ୍ତରଙ୍କ ପାଖରେ ପହଞ୍ଚନ୍ତୁ",
+    "choose_language": "ଭାଷା ବାଛନ୍ତୁ",
+    "for_whom": "କାହା ପାଇଁ?",
+    "self": "ନିଜ ପାଇଁ",
+    "add_family_hint": "ପରିବାର ସଦସ୍ୟ ଯୋଡ଼ନ୍ତୁ",
+    "consent_title": "ଆପଣଙ୍କ ସମ୍ମତି",
+    "consent_points": [
+      "ଏହି AI ସହାୟକ ଆପଣଙ୍କ ଲକ୍ଷଣ ବୁଝି ଠିକ୍ ଡାକ୍ତର ବାଛିବାରେ ସାହାଯ୍ୟ କରେ। ଏହା ଔଷଧ କିମ୍ବା ରୋଗ ନିର୍ଣ୍ଣୟ ଦିଏ ନାହିଁ।",
+      "ଆପଣଙ୍କ ଚାଟ୍ ସୁରକ୍ଷିତ ରଖାଯାଏ। ଆପଣଙ୍କ ନାମ ଓ ଫୋନ୍ ନମ୍ବର AI କୁ ପଠାଯାଏ ନାହିଁ।",
+      "ବୁକିଂ ସମୟରେ ଆପଣ ବାଛିବେ ଚାଟ୍ ସାରାଂଶ ଡାକ୍ତର/କ୍ଲିନିକ୍‌କୁ ଦେଖାଯିବ କି ନାହିଁ।",
+      "ଆପଣ ଯେକୌଣସି ସମୟରେ ସମ୍ମତି ଫେରାଇ ନେଇ ଆପଣଙ୍କ AI ଡାଟା ବିଲୋପ କରିପାରିବେ।"
+    ],
+    "consent_agree": "ମୁଁ ସହମତ",
+    "consent_decline": "ଏବେ ନୁହେଁ",
+    "privacy_link": "ଗୋପନୀୟତା ନୀତି ପଢ଼ନ୍ତୁ",
+    "disclaimer": "ଏହା AI ସହାୟକ, ଡାକ୍ତର ନୁହେଁ। ଶେଷ ପରାମର୍ଶ ଡାକ୍ତର ହିଁ ଦେବେ।",
+    "input_placeholder": "ଆପଣଙ୍କ ସମସ୍ୟା ଲେଖନ୍ତୁ...",
+    "talk_to_doctor": "ଏବେ ଡାକ୍ତରଙ୍କ ସହ କଥା ହୁଅନ୍ତୁ",
+    "see_result": "ଫଳାଫଳ ଦେଖନ୍ତୁ",
+    "typing": "AI ଲେଖୁଛି...",
+    "start_over": "ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ",
+    "emergency_title": "ଏହା ଜରୁରୀକାଳୀନ ହୋଇପାରେ",
+    "emergency_body": "ଆପଣ ଯାହା କହିଲେ ତାହା ଗମ୍ଭୀର ହୋଇପାରେ। ତୁରନ୍ତ 108 କୁ କଲ୍ କରନ୍ତୁ କିମ୍ବା ନିକଟତମ ହସ୍ପିଟାଲ୍ ଯାଆନ୍ତୁ। ଅପେକ୍ଷା କରନ୍ତୁ ନାହିଁ।",
+    "call_108": "108 କୁ କଲ୍ କରନ୍ତୁ",
+    "nearest_hospitals": "ନିକଟ ହସ୍ପିଟାଲ୍ ଦେଖନ୍ତୁ",
+    "back_home": "ହୋମ୍‌କୁ ଯାଆନ୍ତୁ",
+    "result_title": "ଆପଣଙ୍କ ଫଳାଫଳ",
+    "urgency_label": "କେତେ ଜରୁରୀ",
+    "urgency_emergency": "ଜରୁରୀକାଳୀନ - ଏବେ ହସ୍ପିଟାଲ୍ ଯାଆନ୍ତୁ",
+    "urgency_today": "ଆଜି ହିଁ ଡାକ୍ତର ଦେଖାନ୍ତୁ",
+    "urgency_routine": "ଆଗାମୀ କିଛି ଦିନରେ ଡାକ୍ତର ଦେଖାନ୍ତୁ",
+    "urgency_unknown": "ଡାକ୍ତରଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ",
+    "recommended_specialist": "ପରାମର୍ଶିତ ଡାକ୍ତର",
+    "nearby_clinics": "ନିକଟସ୍ଥ ଯାଞ୍ଚିତ କ୍ଲିନିକ୍",
+    "no_clinics": "ଏବେ ଏହି ବିଶେଷଜ୍ଞତାର ଯାଞ୍ଚିତ କ୍ଲିନିକ୍ ପାଖରେ ମିଳିଲା ନାହିଁ। ଆପଣ ସାଧାରଣ ଚିକିତ୍ସକଙ୍କ ଠାରୁ ଆରମ୍ଭ କରିପାରିବେ।",
+    "next_slot": "ପରବର୍ତ୍ତୀ ସ୍ଲଟ୍",
+    "no_slot": "ଏବେ ସ୍ଲଟ୍ ନାହିଁ",
+    "book": "ବୁକ୍ କରନ୍ତୁ",
+    "video": "ଭିଡିଓ",
+    "physical": "କ୍ଲିନିକ୍ ଭିଜିଟ୍",
+    "km_away": "କି.ମି. ଦୂର",
+    "share_summary": "ମୋ AI ଚାଟ୍ ସାରାଂଶ ଏହି ଡାକ୍ତର/କ୍ଲିନିକ୍‌କୁ ଦେଖାନ୍ତୁ",
+    "limit_reached": "ଆଜିର ମାଗଣା AI ଚାଟ୍ ସରିଗଲା। କାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ସିଧାସଳଖ ଡାକ୍ତର ବୁକ୍ କରନ୍ତୁ।",
+    "error_generic": "କିଛି ଭୁଲ୍ ହେଲା। ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "turns_left": "ପ୍ରଶ୍ନ ବାକି",
+    "delete_ai_data": "ମୋ AI ଚାଟ୍ ଡାଟା ବିଲୋପ କରନ୍ତୁ",
+    "withdraw_consent": "AI ଚାଟ୍ ସମ୍ମତି ଫେରାଇ ନିଅନ୍ତୁ"
+  },
+  "greeting": "ନମସ୍କାର! ମୁଁ Doctor Connect ର AI ସହାୟକ। ମୋତେ କୁହନ୍ତୁ, ଆପଣଙ୍କୁ କଣ ଅସୁବିଧା ହେଉଛି ଓ କେବେଠାରୁ?",
+  "fallback_reply": "କ୍ଷମା କରିବେ, ମୁଁ ଏବେ ଠିକ୍ ଉତ୍ତର ଦେଇପାରୁନି। ଦୟାକରି ଆପଣଙ୍କ ସମସ୍ୟା ଟିକେ ବିସ୍ତାରରେ କୁହନ୍ତୁ, କିମ୍ବା 'ଏବେ ଡାକ୍ତରଙ୍କ ସହ କଥା ହୁଅନ୍ତୁ' ଦବାନ୍ତୁ।",
+  "refusal_reply": "ଔଷଧ କିମ୍ବା ମାତ୍ରା ବିଷୟରେ କେବଳ ଡାକ୍ତର ହିଁ ଠିକ୍ ପରାମର୍ଶ ଦେଇପାରିବେ। ମୁଁ ଆପଣଙ୍କୁ ଠିକ୍ ଡାକ୍ତରଙ୍କ ପାଖରେ ପହଞ୍ଚାଇବାରେ ସାହାଯ୍ୟ କରିପାରିବି।",
+  "negations": {
+    "before": [],
+    "after": [
+      "ନାହିଁ",
+      "ନାହି",
+      "ନାଇଁ",
+      "ନାହିଁତ",
+      "nahin",
+      "nahi",
+      "nai"
+    ],
+    "terminators": []
+  },
+  "red_flags": [
+    {
+      "id": "chest_pain",
+      "phrases": [
+        "ଛାତି ଯନ୍ତ୍ରଣା",
+        "ଛାତିରେ ଯନ୍ତ୍ରଣା",
+        "ଛାତି ବିନ୍ଧା",
+        "ଛାତି ବିନ୍ଧୁଛି",
+        "ଛାତିରେ ଦରଜ",
+        "ହୃଦଘାତ",
+        "chhati jantrana",
+        "chhati re jantrana",
+        "chati jantrana",
+        "chhati bindha",
+        "chati bindha",
+        "chhati bindhuchi"
+      ]
+    },
+    {
+      "id": "breathing_difficulty",
+      "phrases": [
+        "ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",
+        "ନିଃଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",
+        "ନିଶ୍ୱାସ ନେଇ ପାରୁନି",
+        "ନିଶ୍ୱାସ ହେଉନି",
+        "ଶ୍ୱାସ କଷ୍ଟ",
+        "ଦମ୍ ବନ୍ଦ",
+        "niswas neba re kasta",
+        "nishwas neba re kasta",
+        "niswas kasta",
+        "swasa kasta",
+        "nishwas heuni"
+      ]
+    },
+    {
+      "id": "fainting",
+      "phrases": [
+        "ଚେତା ହରାଇ",
+        "ଚେତାଶୂନ୍ୟ",
+        "ଚେତା ନାହିଁ",
+        "ବେହୋସ",
+        "ମୂର୍ଚ୍ଛା",
+        "ଅଚେତ",
+        "cheta harai",
+        "cheta nahi",
+        "murchha",
+        "behosh"
+      ]
+    },
+    {
+      "id": "stroke_signs",
+      "phrases": [
+        "ମୁହଁ ବଙ୍କା",
+        "ମୁହଁ ବଙ୍କେଇ",
+        "ହାତ ଦୁର୍ବଳ",
+        "ଗୋଟିଏ ପଟ ଦୁର୍ବଳ",
+        "କଥା କହିବାରେ ଅସୁବିଧା",
+        "କଥା ଜଡ଼ାଇ",
+        "ପକ୍ଷାଘାତ",
+        "muha banka",
+        "pakshaghata",
+        "katha jadai"
+      ]
+    },
+    {
+      "id": "heavy_bleeding",
+      "phrases": [
+        "ବହୁତ ରକ୍ତ",
+        "ରକ୍ତ ବନ୍ଦ ହେଉନି",
+        "ରକ୍ତ ବନ୍ଦ ହେଉନାହିଁ",
+        "ରକ୍ତ ବାନ୍ତି",
+        "ବାନ୍ତିରେ ରକ୍ତ",
+        "କାଶରେ ରକ୍ତ",
+        "ଅଧିକ ରକ୍ତସ୍ରାବ",
+        "bahut rakta",
+        "rakta banti",
+        "rakta banda heuni"
+      ]
+    },
+    {
+      "id": "seizure",
+      "phrases": [
+        "ମୃଗୀ",
+        "ଝଟକା ଆସୁଛି",
+        "ହାତ ଗୋଡ଼ ଝିଙ୍କି",
+        "mrugi",
+        "jhataka asuchi"
+      ]
+    },
+    {
+      "id": "suicidal_thoughts",
+      "phrases": [
+        "ଆତ୍ମହତ୍ୟା",
+        "ମରିବାକୁ ଚାହେଁ",
+        "ମରିଯିବି",
+        "ଜୀବନ ଶେଷ",
+        "ବଞ୍ଚିବାକୁ ଚାହେଁନି",
+        "atmahatya",
+        "maribaku chahen",
+        "mari jibi"
+      ]
+    },
+    {
+      "id": "severe_injury",
+      "phrases": [
+        "ଦୁର୍ଘଟଣା",
+        "ମୁଣ୍ଡରେ ଆଘାତ",
+        "ମୁଣ୍ଡ ଫାଟି",
+        "ଗଭୀର କଟା",
+        "ହାଡ଼ ଭାଙ୍ଗି",
+        "ସାପ କାମୁଡ଼ି",
+        "ସାପ କାମୁଡ଼ିଛି",
+        "ବିଷ ଖାଇ",
+        "କୀଟନାଶକ",
+        "ବହୁତ ପୋଡ଼ି",
+        "durghatana",
+        "sapa kamudi",
+        "sap kamudi",
+        "bisha khai",
+        "bisa khai"
+      ]
+    },
+    {
+      "id": "infant_high_fever",
+      "all": [
+        [
+          "ନବଜାତ",
+          "ମାସର ଶିଶୁ",
+          "ମାସର ପିଲା",
+          "ମାସର ଛୁଆ",
+          "nabajata",
+          "masa ra pila",
+          "masar pila",
+          "masa ra chhua"
+        ],
+        [
+          "ଜ୍ୱର",
+          "ଜର",
+          "jwara",
+          "jara",
+          "jwar"
+        ]
+      ]
+    },
+    {
+      "id": "pregnancy_bleeding",
+      "all": [
+        [
+          "ଗର୍ଭବତୀ",
+          "ଗର୍ଭ",
+          "garbhabati",
+          "garbhavati",
+          "pregnant"
+        ],
+        [
+          "ରକ୍ତ ବାହାରୁଛି",
+          "ରକ୍ତ ଯାଉଛି",
+          "ରକ୍ତସ୍ରାବ",
+          "rakta baharuchi",
+          "rakta jauchi",
+          "bleeding"
+        ]
+      ]
+    }
+  ]
+}

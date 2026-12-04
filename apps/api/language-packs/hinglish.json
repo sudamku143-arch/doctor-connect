@@ -1,0 +1,271 @@
+{
+  "code": "hinglish",
+  "label": "Hinglish",
+  "native_label": "Hinglish (Roman)",
+  "order": 1,
+  "llm_instruction": "Reply in Hinglish: Hindi words written in Roman (English) letters, the way people type on WhatsApp. Never use Devanagari script.",
+  "stt_code": "hi-IN",
+  "tts_code": "hi-IN",
+  "ui": {
+    "home_card_title": "Apni takleef batayein",
+    "home_card_subtitle": "AI sahayak se baat karein aur sahi doctor tak pahunchein",
+    "choose_language": "Bhasha chunein",
+    "for_whom": "Kiske liye?",
+    "self": "Khud ke liye",
+    "add_family_hint": "Parivaar ka sadasya jodein",
+    "consent_title": "Aapki sehmati",
+    "consent_points": [
+      "Ye AI sahayak aapke lakshan samajhkar sahi doctor chunne me madad karta hai. Ye dawai ya diagnosis nahi deta.",
+      "Aapki chat surakshit rakhi jaati hai. Aapka naam aur phone number AI ko nahi bheja jaata.",
+      "Booking ke samay aap chunenge ki chat ka summary doctor/clinic ko dikhe ya nahi.",
+      "Aap kabhi bhi sehmati waapas le sakte hain aur apna AI data delete kar sakte hain."
+    ],
+    "consent_agree": "Main sehmat hoon",
+    "consent_decline": "Abhi nahi",
+    "privacy_link": "Privacy policy padhein",
+    "disclaimer": "Ye AI sahayak hai, doctor nahi. Final salah doctor hi denge.",
+    "input_placeholder": "Apni takleef likhein...",
+    "talk_to_doctor": "Abhi doctor se baat karein",
+    "see_result": "Result dekhein",
+    "typing": "AI likh raha hai...",
+    "start_over": "Nayi shuruaat",
+    "emergency_title": "Ye emergency ho sakti hai",
+    "emergency_body": "Aapne jo bataya wo gambhir ho sakta hai. Turant 108 par call karein ya sabse paas ke hospital jaayein. Intezaar na karein.",
+    "call_108": "108 par call karein",
+    "nearest_hospitals": "Paas ke hospital dekhein",
+    "back_home": "Home par jaayein",
+    "result_title": "Aapka result",
+    "urgency_label": "Kitna zaroori",
+    "urgency_emergency": "Emergency - abhi hospital jaayein",
+    "urgency_today": "Aaj hi doctor ko dikhayein",
+    "urgency_routine": "Agle kuch dino me doctor ko dikhayein",
+    "urgency_unknown": "Doctor se salah lein",
+    "recommended_specialist": "Sujhaaye gaye doctor",
+    "nearby_clinics": "Paas ke verified clinic",
+    "no_clinics": "Abhi is specialty ke verified clinic paas me nahi mile. Aap General Physician se shuru kar sakte hain.",
+    "next_slot": "Agla slot",
+    "no_slot": "Abhi slot nahi",
+    "book": "Book karein",
+    "video": "Video",
+    "physical": "Clinic visit",
+    "km_away": "km door",
+    "share_summary": "Meri AI chat ka summary is doctor/clinic ko dikhayein",
+    "limit_reached": "Aaj ke free AI chat poore ho gaye. Kal phir koshish karein, ya seedha doctor book karein.",
+    "error_generic": "Kuch gadbad ho gayi. Thodi der baad phir koshish karein.",
+    "turns_left": "sawaal baaki",
+    "delete_ai_data": "Mera AI chat data delete karein",
+    "withdraw_consent": "AI chat sehmati waapas lein"
+  },
+  "greeting": "Namaste! Main Doctor Connect ka AI sahayak hoon. Mujhe batayein, aapko kya takleef ho rahi hai aur kab se?",
+  "fallback_reply": "Maaf kijiye, main abhi theek se jawab nahi de pa raha. Kripya apni takleef thodi aur detail me batayein, ya 'Abhi doctor se baat karein' dabayein.",
+  "refusal_reply": "Dawai ya dose ke baare me sirf doctor hi sahi salah de sakte hain. Main aapko sahi doctor tak pahunchane me madad kar sakta hoon.",
+  "negations": {
+    "before": [
+      "no",
+      "not",
+      "dont",
+      "never",
+      "without",
+      "koi bhi nahi"
+    ],
+    "after": [
+      "nahi",
+      "nahin",
+      "nai",
+      "nhi",
+      "nahi hai"
+    ],
+    "terminators": [
+      "hai",
+      "he",
+      "h",
+      "hain",
+      "tha",
+      "thi"
+    ]
+  },
+  "red_flags": [
+    {
+      "id": "chest_pain",
+      "phrases": [
+        "seene me dard",
+        "seene mein dard",
+        "sine me dard",
+        "sine mein dard",
+        "chhati me dard",
+        "chhati mein dard",
+        "chati me dard",
+        "seene me jakdan",
+        "seene me dabav",
+        "dil ka daura",
+        "heart attack",
+        "chest pain",
+        "chest me dard"
+      ]
+    },
+    {
+      "id": "breathing_difficulty",
+      "phrases": [
+        "saans nahi aa rahi",
+        "saans nahi aa raha",
+        "saans nahi le pa",
+        "saans lene me dikkat",
+        "saans lene mein dikkat",
+        "saans lene me taklif",
+        "saans lene me takleef",
+        "saans phool rahi",
+        "saans fool rahi",
+        "saans ruk rahi",
+        "dam ghut raha",
+        "dum ghut raha",
+        "sans nahi aa rahi",
+        "sas nahi aa rahi",
+        "breathing problem"
+      ]
+    },
+    {
+      "id": "fainting",
+      "phrases": [
+        "behosh",
+        "behoshi",
+        "hosh nahi",
+        "hosh me nahi",
+        "hosh kho",
+        "gir pada aur utha nahi"
+      ]
+    },
+    {
+      "id": "stroke_signs",
+      "phrases": [
+        "muh tedha",
+        "munh tedha",
+        "muh tera",
+        "chehra tedha",
+        "chehra latak",
+        "haath kamzor",
+        "ek taraf kamzori",
+        "ek side kamzori",
+        "bolne me dikkat",
+        "bolne mein dikkat",
+        "zubaan ladkhada",
+        "juban ladkhada",
+        "lakwa",
+        "laqwa",
+        "paralysis"
+      ]
+    },
+    {
+      "id": "heavy_bleeding",
+      "phrases": [
+        "bahut khoon",
+        "khoon ruk nahi raha",
+        "khoon nahi ruk raha",
+        "khoon band nahi",
+        "khoon ki ulti",
+        "ulti me khoon",
+        "khansi me khoon",
+        "bahut bleeding"
+      ]
+    },
+    {
+      "id": "seizure",
+      "phrases": [
+        "mirgi",
+        "daura pada",
+        "daura pad",
+        "daure pad",
+        "jhatke aa rahe",
+        "jhatke aaye",
+        "fit aa raha",
+        "fits aa rahe",
+        "fits aaya",
+        "fit aaya"
+      ]
+    },
+    {
+      "id": "suicidal_thoughts",
+      "phrases": [
+        "marna chahta",
+        "marna chahti",
+        "jaan dena",
+        "jaan de dunga",
+        "jaan de dungi",
+        "khudkushi",
+        "aatmhatya",
+        "atmahatya",
+        "zindagi khatam",
+        "jeena nahi chahta",
+        "jeena nahi chahti",
+        "suicide"
+      ]
+    },
+    {
+      "id": "severe_injury",
+      "phrases": [
+        "accident",
+        "sar pe chot",
+        "sir pe chot",
+        "sar par chot",
+        "sir me chot",
+        "gehri chot",
+        "haddi toot",
+        "haddi tut",
+        "saanp ne kaata",
+        "sanp ne kata",
+        "saap ne kata",
+        "saanp kaat",
+        "zeher kha",
+        "jahar kha",
+        "zehar kha",
+        "keetnashak",
+        "bahut jal gaya",
+        "bahut jal gayi"
+      ]
+    },
+    {
+      "id": "infant_high_fever",
+      "all": [
+        [
+          "navjaat",
+          "new born",
+          "newborn",
+          "mahine ka bachha",
+          "mahine ka baccha",
+          "mahine ki bachi",
+          "mahine ka baby",
+          "mahine ki baby",
+          "mahine ka beta",
+          "mahine ki beti"
+        ],
+        [
+          "bukhar",
+          "tez bukhar",
+          "fever",
+          "badan garam"
+        ]
+      ]
+    },
+    {
+      "id": "pregnancy_bleeding",
+      "all": [
+        [
+          "pregnant",
+          "pregnancy",
+          "garbhvati",
+          "garbhavati",
+          "pet se hoon",
+          "pet se hai"
+        ],
+        [
+          "khoon aa raha",
+          "khoon aa rahi",
+          "khoon aana",
+          "khoon aaya",
+          "khoon gir",
+          "khoon nikal",
+          "bleeding"
+        ]
+      ]
+    }
+  ]
+}
