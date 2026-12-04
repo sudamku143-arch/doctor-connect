@@ -13,6 +13,8 @@ const NAV_ITEMS = [
   { label: "Appointments", href: "/appointments", enabled: true },
   { label: "Payments", href: "/payments", enabled: true },
   { label: "Reviews", href: "/reviews", enabled: true },
+  { label: "AI Sessions", href: "/ai-sessions", enabled: true },
+  { label: "AI Usage & Safety", href: "/ai-usage", enabled: true },
   { label: "Notifications", href: "/notifications", enabled: true },
   { label: "Reports", href: "/reports", enabled: true },
   { label: "Settings", href: "/settings", enabled: true },
