@@ -39,6 +39,12 @@
           "icon": "./assets/android-icon-foreground.png",
           "color": "#7C4DFF"
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Doctor Connect uses the microphone so you can tell the AI assistant about your problem by speaking."
+        }
       ]
     ],
     "experiments": {

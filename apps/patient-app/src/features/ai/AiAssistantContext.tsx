@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getAiLanguages, type AiChatMessage, type AiLanguage, type AiSessionResult } from "@/lib/api/ai";
+import { getAiLanguages, type AiChatMessage, type AiLanguage, type AiSessionResult, type AiVoiceSettings } from "@/lib/api/ai";
 
 const LANGUAGE_KEY = "aiAssistantLanguage";
 
@@ -8,7 +8,20 @@ const LANGUAGE_KEY = "aiAssistantLanguage";
 const OFFLINE_STRINGS: Record<string, string> = {
   error_generic: "Kuch gadbad ho gayi. Thodi der baad phir koshish karein. / Something went wrong, please try again.",
   disclaimer: "Ye AI sahayak hai, doctor nahi. Final salah doctor hi denge.",
+  // Voice strings, in case the backend's language packs don't have them yet.
+  voice_tap_to_speak: "Mic dabaiye aur boliye",
+  voice_listening: "Sun raha hoon... ho jaye to stop dabaiye",
+  voice_transcribing: "Aapki awaaz samajh raha hoon...",
+  voice_check_text: "Text check karein, phir bhejein",
+  voice_error: "Saaf sunai nahi diya. Phir se boliye ya likhiye.",
+  voice_permission: "Bolne ke liye microphone ki permission dijiye",
+  voice_listen: "Suniye",
+  voice_stop: "Rokein",
+  voice_no_voice: "Is bhasha ki awaaz aapke phone par nahi hai",
+  voice_demo_note: "Demo: mic ek sample jawab bhar deta hai",
 };
+
+const NO_VOICE: AiVoiceSettings = { enabled: false, demo: false, tts: "device", maxSeconds: 60 };
 
 interface AiAssistantContextValue {
   languages: AiLanguage[];
@@ -16,6 +29,8 @@ interface AiAssistantContextValue {
   languagesError: boolean;
   /** Backend has no real AI key: scripted questions only. Shown on every AI screen. */
   demoMode: boolean;
+  /** What the backend offers for speaking and listening. */
+  voice: AiVoiceSettings;
   reloadLanguages: () => void;
   languageCode: string | null;
   setLanguageCode: (code: string) => void;
@@ -42,6 +57,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
   const [languagesLoading, setLanguagesLoading] = useState(true);
   const [languagesError, setLanguagesError] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
+  const [voice, setVoice] = useState<AiVoiceSettings>(NO_VOICE);
   const [languageCode, setLanguageCodeState] = useState<string | null>(null);
   const [familyMemberId, setFamilyMemberId] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -54,10 +70,11 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     Promise.all([getAiLanguages(), AsyncStorage.getItem(LANGUAGE_KEY).catch(() => null)])
-      .then(([{ languages: list, demoMode: demo }, stored]) => {
+      .then(([{ languages: list, demoMode: demo, voice: voiceSettings }, stored]) => {
         if (cancelled) return;
         setLanguages(list);
         setDemoMode(demo);
+        setVoice(voiceSettings);
         if (stored && list.some((l) => l.code === stored)) setLanguageCodeState(stored);
       })
       .catch(() => !cancelled && setLanguagesError(true))
@@ -81,6 +98,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
       languagesLoading,
       languagesError,
       demoMode,
+      voice,
       reloadLanguages: () => {
         setLanguagesLoading(true);
         setLanguagesError(false);
@@ -113,7 +131,7 @@ export function AiAssistantProvider({ children }: { children: ReactNode }) {
       emergencyFlags,
       setEmergencyFlags,
     };
-  }, [languages, languagesLoading, languagesError, demoMode, languageCode, setLanguageCode, familyMemberId, sessionId, initialMessages, maxTurns, result, emergencyFlags]);
+  }, [languages, languagesLoading, languagesError, demoMode, voice, languageCode, setLanguageCode, familyMemberId, sessionId, initialMessages, maxTurns, result, emergencyFlags]);
 
   return <AiAssistantContext.Provider value={value}>{children}</AiAssistantContext.Provider>;
 }

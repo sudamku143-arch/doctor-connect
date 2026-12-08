@@ -87,9 +87,33 @@ async function request<T>(method: "GET" | "POST", path: string, body?: unknown):
   return json as T;
 }
 
-export async function getAiLanguages(): Promise<{ languages: AiLanguage[]; demoMode: boolean }> {
-  const result = await request<{ languages: AiLanguage[]; demo_mode?: boolean }>("GET", "/ai/languages");
-  return { languages: result.languages, demoMode: result.demo_mode === true };
+export interface AiVoiceSettings {
+  /** false when the backend is older than the voice release (no /transcribe). */
+  enabled: boolean;
+  /** No Sarvam key on the server: the mic fills in sample answers. */
+  demo: boolean;
+  /** "device" = read replies with the phone's own voice (expo-speech). */
+  tts: "server" | "device";
+  maxSeconds: number;
+}
+
+const NO_VOICE: AiVoiceSettings = { enabled: false, demo: false, tts: "device", maxSeconds: 60 };
+
+export async function getAiLanguages(): Promise<{ languages: AiLanguage[]; demoMode: boolean; voice: AiVoiceSettings }> {
+  const result = await request<{
+    languages: AiLanguage[];
+    demo_mode?: boolean;
+    voice?: { enabled?: boolean; demo?: boolean; tts?: "server" | "device"; max_seconds?: number };
+  }>("GET", "/ai/languages");
+  const voice: AiVoiceSettings = result.voice
+    ? {
+        enabled: result.voice.enabled === true,
+        demo: result.voice.demo === true,
+        tts: result.voice.tts === "server" ? "server" : "device",
+        maxSeconds: result.voice.max_seconds ?? 60,
+      }
+    : NO_VOICE;
+  return { languages: result.languages, demoMode: result.demo_mode === true, voice };
 }
 
 export function startAiSession(language: string, familyMemberId: string | null) {
@@ -113,6 +137,25 @@ export function getAiClinics(sessionId: string, location: { lat: number; lng: nu
   return request<{ specialist: AiSpecialist | null; fallback_to_general: boolean; clinics: AiClinicOption[] }>(
     "GET",
     `/ai/session/${sessionId}/clinics${qs}`,
+  );
+}
+
+// ---- voice (Phase B) ----
+
+export function transcribeAudio(sessionId: string, audioBase64: string, mimeType: string, durationMs: number) {
+  return request<{ text: string; language_code: string | null; demo: boolean }>("POST", `/ai/session/${sessionId}/transcribe`, {
+    audio_base64: audioBase64,
+    mime_type: mimeType,
+    duration_ms: Math.round(durationMs),
+  });
+}
+
+/** Server voice for one assistant reply; audio_base64 null = use the phone's own voice. */
+export function speakText(sessionId: string, text: string) {
+  return request<{ audio_base64: string | null; mime_type: string | null; language_code: string | null }>(
+    "POST",
+    `/ai/session/${sessionId}/speak`,
+    { text },
   );
 }
 
