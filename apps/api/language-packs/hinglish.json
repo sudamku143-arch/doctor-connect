@@ -54,7 +54,17 @@
     "error_generic": "Kuch gadbad ho gayi. Thodi der baad phir koshish karein.",
     "turns_left": "sawaal baaki",
     "delete_ai_data": "Mera AI chat data delete karein",
-    "withdraw_consent": "AI chat sehmati waapas lein"
+    "withdraw_consent": "AI chat sehmati waapas lein",
+    "voice_tap_to_speak": "Mic dabaiye aur boliye",
+    "voice_listening": "Sun raha hoon... ho jaye to stop dabaiye",
+    "voice_transcribing": "Aapki awaaz samajh raha hoon...",
+    "voice_check_text": "Text check karein, phir bhejein",
+    "voice_error": "Saaf sunai nahi diya. Phir se boliye ya likhiye.",
+    "voice_permission": "Bolne ke liye microphone ki permission dijiye",
+    "voice_listen": "Suniye",
+    "voice_stop": "Rokein",
+    "voice_no_voice": "Is bhasha ki awaaz aapke phone par nahi hai",
+    "voice_demo_note": "Demo: mic ek sample jawab bhar deta hai"
   },
   "greeting": "Namaste! Main Doctor Connect ka AI sahayak hoon. Mujhe batayein, aapko kya takleef ho rahi hai aur kab se?",
   "fallback_reply": "Maaf kijiye, main abhi theek se jawab nahi de pa raha. Kripya apni takleef thodi aur detail me batayein, ya 'Abhi doctor se baat karein' dabayein.",

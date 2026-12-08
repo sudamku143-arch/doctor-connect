@@ -9,7 +9,17 @@ const EnvSchema = z.object({
   AI_MODEL: z.string().min(1).default("claude-haiku-5-5"),
   AI_PRICE_INPUT_PER_MTOK: z.coerce.number().nonnegative().default(0.1),
   AI_PRICE_OUTPUT_PER_MTOK: z.coerce.number().nonnegative().default(0.5),
-  SARVAM_API_KEY: z.string().optional(),
+  // Empty key => voice demo: the mic returns sample answers and replies are read
+  // with the phone's own voice. See providers/demoVoice.ts.
+  SARVAM_API_KEY: z.string().default(""),
+  SARVAM_STT_MODEL: z.string().min(1).default("saaras:v4"),
+  SARVAM_STT_MODE: z.string().min(1).default("transcribe"),
+  SARVAM_TTS_MODEL: z.string().min(1).default("bulbul:v3"),
+  SARVAM_TTS_SPEAKER: z.string().min(1).default("priya"),
+  // USD, used only for the admin cost estimate (Sarvam bills in INR: ~0.49/min STT, ~3/1K chars TTS).
+  VOICE_STT_USD_PER_MIN: z.coerce.number().nonnegative().default(0.006),
+  VOICE_TTS_USD_PER_1K_CHARS: z.coerce.number().nonnegative().default(0.036),
+  VOICE_MAX_SECONDS: z.coerce.number().int().min(5).max(120).default(60),
   AI_MAX_TURNS: z.coerce.number().int().min(2).max(40).default(12),
   AI_FREE_DAILY_SESSIONS: z.coerce.number().int().min(0).default(3),
   CORS_ORIGINS: z.string().default(""),

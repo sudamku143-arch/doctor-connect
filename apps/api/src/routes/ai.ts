@@ -2,18 +2,21 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { runAssistantTurn, PROMPT_VERSION, type PromptContext } from "../ai/assistant.js";
 import { EMPTY_SUMMARY, SummarySchema, type TriageSummary, type TurnOutput } from "../ai/schema.js";
-import { logUsage } from "../ai/usage.js";
+import { logUsage, sttCostUsd, ttsCostUsd } from "../ai/usage.js";
 import { requirePatient, type AuthedPatient } from "../auth.js";
 import { findNearbyClinics } from "../clinics.js";
 import { getEnv } from "../env.js";
 import { getLanguagePack, loadLanguagePacks, publicLanguageList } from "../languagePacks.js";
-import type { LlmMessage, LlmProvider } from "../providers/types.js";
+import type { LlmMessage, LlmProvider, SttProvider, TtsProvider } from "../providers/types.js";
 import { maskPII } from "../safety/mask.js";
 import { createRedFlagDetector, type RedFlagDetector } from "../safety/redFlags.js";
 import { getSupabaseAdmin, nowInIst } from "../supabase.js";
 
 export interface AiRouteDeps {
   llm: LlmProvider;
+  stt: SttProvider;
+  /** null = no server voice (demo): the app reads replies with the phone's own voice. */
+  tts: TtsProvider | null;
 }
 
 interface SessionRow {
@@ -44,6 +47,14 @@ const StartBody = z.object({
 });
 const MessageBody = z.object({ content: z.string().trim().min(1).max(1000) });
 const IdParams = z.object({ id: z.string().uuid() });
+// expo-audio records AAC (m4a) on iOS and Android; web records webm.
+const AUDIO_MIME = /^audio\/(mp4|m4a|x-m4a|aac|mpeg|mp3|wav|x-wav|webm|ogg|3gpp|amr)$/;
+const TranscribeBody = z.object({
+  audio_base64: z.string().min(100).max(3_000_000),
+  mime_type: z.string().regex(AUDIO_MIME),
+  duration_ms: z.number().int().min(0).max(10 * 60_000),
+});
+const SpeakBody = z.object({ text: z.string().trim().min(1).max(2500) });
 const ClinicsQuery = z.object({
   lat: z.coerce.number().min(-90).max(90).optional(),
   lng: z.coerce.number().min(-180).max(180).optional(),
@@ -196,6 +207,13 @@ export async function aiRoutes(app: FastifyInstance, deps: AiRouteDeps) {
     languages: publicLanguageList(),
     disclaimer_required: true,
     demo_mode: deps.llm.name === "demo",
+    voice: {
+      enabled: true,
+      demo: deps.stt.name === "demo",
+      // "device" = the app reads replies aloud with the phone's own voice (expo-speech).
+      tts: deps.tts ? "server" : "device",
+      max_seconds: env.VOICE_MAX_SECONDS,
+    },
   }));
 
   app.post("/ai/session", authed, async (request: FastifyRequest, reply) => {
@@ -415,5 +433,101 @@ export async function aiRoutes(app: FastifyInstance, deps: AiRouteDeps) {
       fallback_to_general: usedSpecialist !== wanted,
       clinics,
     };
+  });
+
+  // ---------- voice (Phase B) ----------
+  // Speech is only a way to type and to listen: the transcript goes back to the
+  // app, the patient checks it, and it is sent through /message like typed text,
+  // so the red-flag rules and every other safety check run on it unchanged.
+
+  const voiceLimit = { onRequest: requirePatient, config: { rateLimit: { max: 20, timeWindow: "1 minute" } } };
+
+  app.post("/ai/session/:id/transcribe", { ...voiceLimit, bodyLimit: 4 * 1024 * 1024 }, async (request, reply) => {
+    const patient = request.patient!;
+    const params = IdParams.safeParse(request.params);
+    const body = TranscribeBody.safeParse(request.body);
+    if (!params.success || !body.success) return sendError(reply, 400, "BAD_AUDIO", "Audio missing or in an unsupported format");
+    if (body.data.duration_ms > (env.VOICE_MAX_SECONDS + 2) * 1000) {
+      return sendError(reply, 400, "AUDIO_TOO_LONG", `Please keep it under ${env.VOICE_MAX_SECONDS} seconds`);
+    }
+
+    const session = await loadOwnSession(patient, params.data.id);
+    if (!session) return sendError(reply, 404, "NOT_FOUND", "Session not found");
+    if (session.status !== "active") return sendError(reply, 409, "SESSION_CLOSED", "This chat is finished");
+
+    const audio = Buffer.from(body.data.audio_base64, "base64");
+    if (audio.length < 500) return sendError(reply, 400, "AUDIO_EMPTY", "No audio recorded");
+
+    const pack = getLanguagePack(session.language) ?? getLanguagePack("en")!;
+    const patientTurns = (await loadMessages(session.id)).filter((m) => m.role === "patient").length;
+
+    let result: Awaited<ReturnType<SttProvider["transcribe"]>>;
+    try {
+      result = await deps.stt.transcribe({
+        audio,
+        mimeType: body.data.mime_type,
+        languageCode: pack.stt_code ?? null,
+        chatLanguage: pack.code,
+        patientTurns,
+      });
+    } catch (err) {
+      request.log.error({ err }, "STT call failed");
+      return sendError(reply, 502, "VOICE_UNAVAILABLE", "Voice input is unavailable right now, please type");
+    }
+
+    await logUsage({
+      sessionId: session.id,
+      patientId: session.patient_id,
+      provider: deps.stt.name,
+      model: deps.stt.model,
+      kind: "stt",
+      usage: { inputTokens: 0, outputTokens: 0 },
+      costUsd: deps.stt.name === "demo" ? 0 : sttCostUsd(body.data.duration_ms),
+    });
+
+    if (!result.text) return sendError(reply, 422, "NO_SPEECH", "Could not hear anything, please try again");
+    return { text: result.text.slice(0, 1000), language_code: result.languageCode, demo: deps.stt.name === "demo" };
+  });
+
+  app.post("/ai/session/:id/speak", voiceLimit, async (request, reply) => {
+    const patient = request.patient!;
+    const params = IdParams.safeParse(request.params);
+    const body = SpeakBody.safeParse(request.body);
+    if (!params.success || !body.success) return sendError(reply, 400, "BAD_REQUEST", "Bad request");
+
+    const session = await loadOwnSession(patient, params.data.id);
+    if (!session) return sendError(reply, 404, "NOT_FOUND", "Session not found");
+
+    const pack = getLanguagePack(session.language) ?? getLanguagePack("en")!;
+    if (!deps.tts || !pack.tts_code) return { audio_base64: null, mime_type: null, language_code: pack.tts_code ?? null };
+
+    // Only the assistant's own replies in this chat can be spoken, so the
+    // endpoint can't be used as a free general-purpose TTS service.
+    const text = body.data.text;
+    const isOwnReply = (await loadMessages(session.id)).some((m) => m.role === "ai" && m.content.trim() === text);
+    if (!isOwnReply) return sendError(reply, 403, "NOT_A_REPLY", "Only assistant replies can be read aloud");
+
+    let audio: Awaited<ReturnType<TtsProvider["synthesize"]>>;
+    try {
+      audio = await deps.tts.synthesize(text, pack.tts_code);
+    } catch (err) {
+      request.log.error({ err }, "TTS call failed");
+      // The app falls back to the phone's own voice.
+      return { audio_base64: null, mime_type: null, language_code: pack.tts_code };
+    }
+
+    await logUsage({
+      sessionId: session.id,
+      patientId: session.patient_id,
+      provider: deps.tts.name,
+      model: deps.tts.model,
+      kind: "tts",
+      usage: { inputTokens: 0, outputTokens: 0 },
+      costUsd: audio ? ttsCostUsd(text.length) : 0,
+    });
+
+    return audio
+      ? { audio_base64: audio.audio.toString("base64"), mime_type: audio.mimeType, language_code: pack.tts_code }
+      : { audio_base64: null, mime_type: null, language_code: pack.tts_code };
   });
 }

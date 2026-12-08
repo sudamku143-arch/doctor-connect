@@ -54,7 +54,17 @@
     "error_generic": "Something went wrong. Please try again in a moment.",
     "turns_left": "questions left",
     "delete_ai_data": "Delete my AI chat data",
-    "withdraw_consent": "Withdraw AI chat consent"
+    "withdraw_consent": "Withdraw AI chat consent",
+    "voice_tap_to_speak": "Tap the mic and speak",
+    "voice_listening": "Listening... tap stop when done",
+    "voice_transcribing": "Understanding your voice...",
+    "voice_check_text": "Check the text, then press send",
+    "voice_error": "Could not hear clearly. Please try again or type.",
+    "voice_permission": "Please allow microphone access to speak",
+    "voice_listen": "Listen",
+    "voice_stop": "Stop",
+    "voice_no_voice": "Voice is not available for this language on your phone",
+    "voice_demo_note": "Demo: the mic fills in a sample answer"
   },
   "greeting": "Hello! I'm the Doctor Connect AI assistant. Tell me what problem you are having, and since when?",
   "fallback_reply": "Sorry, I couldn't answer properly just now. Please describe your problem in a little more detail, or tap 'Talk to a doctor now'.",

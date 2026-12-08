@@ -34,15 +34,34 @@ export interface LlmProvider {
   generateJson(request: LlmJsonRequest): Promise<LlmJsonResponse>;
 }
 
-// Phase A2 (voice). Interfaces only for now - Sarvam adapters come next.
+// Voice (Phase B). Sarvam adapters in providers/sarvam.ts, demo STT in providers/demoVoice.ts.
+
+export interface SttRequest {
+  audio: Buffer;
+  mimeType: string;
+  /** BCP-47 code from the language pack (e.g. "od-IN"), or null to auto-detect. */
+  languageCode: string | null;
+  /** Chat language (e.g. "hinglish"). Only the demo provider uses it. */
+  chatLanguage: string;
+  /** How many patient messages the chat already has. Only the demo provider uses it. */
+  patientTurns: number;
+}
+
+export interface SttResult {
+  text: string;
+  /** Detected language code (e.g. "od-IN"), when the vendor reports one. */
+  languageCode: string | null;
+}
+
 export interface SttProvider {
   readonly name: string;
-  /** Returns the transcript and the detected language code (e.g. "od-IN"). */
-  transcribe(audio: Buffer, mimeType: string): Promise<{ text: string; languageCode: string | null }>;
+  readonly model: string;
+  transcribe(request: SttRequest): Promise<SttResult>;
 }
 
 export interface TtsProvider {
   readonly name: string;
-  /** Returns null when the language has no voice - the app then shows text only. */
+  readonly model: string;
+  /** Returns null when the language has no voice - the app then reads it with the phone's own voice. */
   synthesize(text: string, languageCode: string): Promise<{ audio: Buffer; mimeType: string } | null>;
 }

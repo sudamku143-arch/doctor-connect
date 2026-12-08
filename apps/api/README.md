@@ -14,6 +14,17 @@ Supabase login token only.
 | POST | `/ai/session/:id/message` | Patient message -> red-flag rules -> Claude -> validated reply |
 | POST | `/ai/session/:id/complete` | Final urgency + specialist + summary |
 | GET | `/ai/session/:id/clinics?lat=&lng=` | Nearby verified clinics for the specialist |
+| POST | `/ai/session/:id/transcribe` | Voice -> text (Sarvam STT). `{ audio_base64, mime_type, duration_ms }` |
+| POST | `/ai/session/:id/speak` | An assistant reply of this chat -> audio (Sarvam TTS) |
+
+## Voice (Phase B)
+
+- The patient taps the mic, speaks, and the transcript is put in the text box. They check it and press send, so it goes through `/message` and every safety rule exactly like typed text.
+- AI replies have a speaker button; if the patient used the mic, the reply is read aloud automatically.
+- `/speak` only reads replies that the assistant actually sent in that chat, so it can't be used as a free TTS service.
+- **No `SARVAM_API_KEY` = voice demo mode:** the mic records but fills in a sample answer for the demo script, and replies are read with the phone's own voice (expo-speech). The app shows a "Demo" note.
+- **Going live:** set `SARVAM_API_KEY` on Render and redeploy. Nothing else. If Sarvam TTS fails, the app quietly falls back to the phone's voice.
+- Voice cost is logged in `ai_usage` (`kind` = `stt` / `tts`) and is included in the admin panel's AI cost.
 
 ## Safety rules enforced in code (not just in the prompt)
 

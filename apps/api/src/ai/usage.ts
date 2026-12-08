@@ -13,8 +13,10 @@ export async function logUsage(entry: {
   patientId: string;
   provider: string;
   model: string;
-  kind: "turn" | "complete" | "retry";
+  kind: "turn" | "complete" | "retry" | "stt" | "tts";
   usage: LlmUsage;
+  /** Set for voice calls, which are billed per minute / per character, not per token. */
+  costUsd?: number;
 }): Promise<void> {
   const { error } = await getSupabaseAdmin()
     .from("ai_usage")
@@ -26,7 +28,15 @@ export async function logUsage(entry: {
       kind: entry.kind,
       input_tokens: entry.usage.inputTokens,
       output_tokens: entry.usage.outputTokens,
-      cost_usd: estimateCostUsd(entry.usage),
+      cost_usd: entry.costUsd ?? estimateCostUsd(entry.usage),
     });
   if (error) console.error("ai_usage insert failed", error.message);
+}
+
+export function sttCostUsd(durationMs: number): number {
+  return (Math.max(durationMs, 0) / 60_000) * getEnv().VOICE_STT_USD_PER_MIN;
+}
+
+export function ttsCostUsd(characters: number): number {
+  return (characters / 1000) * getEnv().VOICE_TTS_USD_PER_1K_CHARS;
 }
